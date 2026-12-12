@@ -26,6 +26,7 @@ public class UICharacterSelect : MonoBehaviour
 	private int selectCharacterIdx = -1;
 	
 	public UICharacterView characterView;
+	public bool IsReady { get; private set; }
 
 
 	void Start()
@@ -34,6 +35,7 @@ public class UICharacterSelect : MonoBehaviour
 		
 		InitCharacterSelect(true);
 		UserService.Instance.OnCharacterCreate = OnCharacterCreate;
+		IsReady = true;
 	}
 
 	void OnDestroy()

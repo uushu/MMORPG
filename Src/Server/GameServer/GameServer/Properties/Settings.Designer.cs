@@ -37,7 +37,7 @@ namespace GameServer.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("8100")]
+        [global::System.Configuration.DefaultSettingValueAttribute("18100")]
         public int ServerPort {
             get {
                 return ((int)(this["ServerPort"]));

@@ -1,6 +1,14 @@
 fileFormatVersion: 2
-guid: 7cfd38121ab8fe245a28b9bc0aa16750
+guid: bf077f5105649124dac56bbc0a960219
 DefaultImporter:
+  externalObjects: {}
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 340990
+  packageName: Lakefell Village
+  packageVersion: 1.0
+  assetPath: Assets/Raygeas/Lakefell Village/Demo/Demo_Scene.unity
+  uploadId: 809624

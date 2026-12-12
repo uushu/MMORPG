@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
+using System.Threading.Tasks;
 using Common.Data;
 using Newtonsoft.Json;
 using UnityEngine;
@@ -29,88 +30,60 @@ public class DataManager : Singleton<DataManager>
         Debug.LogFormat("DataManager > DataManager()");
     }
 
+    private T LoadJson<T>(string fileName)
+    {
+        string path = Path.Combine(this.DataPath, fileName);
+        try
+        {
+            string json = File.ReadAllText(path);
+            return JsonConvert.DeserializeObject<T>(json);
+        }
+        catch (Exception e)
+        {
+            throw new Exception($"加载配置表失败：{fileName},{path}", e);
+        }
+    }
+
+    private Action[] LoadTasks()
+    {
+        return new Action[]
+        {
+            () => this.Maps = LoadJson<Dictionary<int, MapDefine>>("MapDefine.txt"),
+            () => this.Characters = LoadJson<Dictionary<int, CharacterDefine>>("CharacterDefine.txt"),
+            () => this.Teleporters = LoadJson<Dictionary<int, TeleporterDefine>>("TeleporterDefine.txt"),
+            () => this.NPCs = LoadJson<Dictionary<int, NPCDefine>>("NpcDefine.txt"),
+            () => this.SpawnPoints = LoadJson<Dictionary<int, Dictionary<int, SpawnPointDefine>>>("SpawnPointDefine.txt"),
+            () => this.Items = LoadJson<Dictionary<int, ItemDefine>>("ItemDefine.txt"),
+            () => this.Shops = LoadJson<Dictionary<int, ShopDefine>>("ShopDefine.txt"),
+            () => this.ShopItems = LoadJson<Dictionary<int, Dictionary<int, ShopItemDefine>>>("ShopItemDefine.txt"),
+            () => this.Equips = LoadJson<Dictionary<int, EquipDefine>>("EquipDefine.txt"),
+            () => this.Quests = LoadJson<Dictionary<int, QuestDefine>>("QuestDefine.txt"),
+            () => this.Rides = LoadJson<Dictionary<int, RideDefine>>("RideDefine.txt"),
+        };
+    }
+
     public void Load()
     {
-        string json = File.ReadAllText(this.DataPath + "MapDefine.txt");
-        this.Maps = JsonConvert.DeserializeObject<Dictionary<int, MapDefine>>(json);
-
-        json = File.ReadAllText(this.DataPath + "CharacterDefine.txt");
-        this.Characters = JsonConvert.DeserializeObject<Dictionary<int, CharacterDefine>>(json);
-
-        json = File.ReadAllText(this.DataPath + "TeleporterDefine.txt");
-        this.Teleporters = JsonConvert.DeserializeObject<Dictionary<int, TeleporterDefine>>(json);
-
-        json = File.ReadAllText(this.DataPath + "NpcDefine.txt");
-        this.NPCs = JsonConvert.DeserializeObject<Dictionary<int, NPCDefine>>(json);
-        
-        json = File.ReadAllText(this.DataPath + "SpawnPointDefine.txt");
-        this.SpawnPoints = JsonConvert.DeserializeObject<Dictionary<int, Dictionary<int, SpawnPointDefine>>> (json);
-        
-        json = File.ReadAllText(this.DataPath + "ItemDefine.txt");
-        this.Items = JsonConvert.DeserializeObject<Dictionary<int, ItemDefine>>(json);
-        
-        json = File.ReadAllText(this.DataPath + "ShopDefine.txt");
-        this.Shops = JsonConvert.DeserializeObject<Dictionary<int, ShopDefine>>(json);
-        
-        json = File.ReadAllText(this.DataPath + "ShopItemDefine.txt");
-        this.ShopItems = JsonConvert.DeserializeObject<Dictionary<int, Dictionary<int, ShopItemDefine>>>(json);
-        
-        json = File.ReadAllText(this.DataPath + "EquipDefine.txt");
-        this.Equips = JsonConvert.DeserializeObject<Dictionary<int, EquipDefine>>(json);
-        
-        json = File.ReadAllText(this.DataPath + "QuestDefine.txt");
-        this.Quests = JsonConvert.DeserializeObject<Dictionary<int, QuestDefine>>(json);
-        
-        json = File.ReadAllText(this.DataPath + "RideDefine.txt");
-        this.Rides = JsonConvert.DeserializeObject<Dictionary<int, RideDefine>>(json);
+        foreach (var load in this.LoadTasks())
+        {
+            load();
+        }
     }
 
 
-    public IEnumerator LoadData()
+    public IEnumerator LoadData(Action<float> onProgress = null)
     {
-        string json = File.ReadAllText(this.DataPath + "MapDefine.txt");
-        this.Maps = JsonConvert.DeserializeObject<Dictionary<int, MapDefine>>(json);
-
-        yield return null;
-
-        json = File.ReadAllText(this.DataPath + "CharacterDefine.txt");
-        this.Characters = JsonConvert.DeserializeObject<Dictionary<int, CharacterDefine>>(json);
-
-        yield return null;
-
-        json = File.ReadAllText(this.DataPath + "TeleporterDefine.txt");
-        this.Teleporters = JsonConvert.DeserializeObject<Dictionary<int, TeleporterDefine>>(json);
-
-        yield return null;
-
-        json = File.ReadAllText(this.DataPath + "NpcDefine.txt");
-        this.NPCs = JsonConvert.DeserializeObject<Dictionary<int, NPCDefine>>(json);
-        
-        yield return null;
-        
-        json = File.ReadAllText(this.DataPath + "SpawnPointDefine.txt");
-        this.SpawnPoints = JsonConvert.DeserializeObject<Dictionary<int, Dictionary<int, SpawnPointDefine>>>(json);
-
-        
-        json = File.ReadAllText(this.DataPath + "ItemDefine.txt");
-        this.Items = JsonConvert.DeserializeObject<Dictionary<int, ItemDefine>>(json);
-       
-        json = File.ReadAllText(this.DataPath + "ShopDefine.txt");
-        this.Shops = JsonConvert.DeserializeObject<Dictionary<int, ShopDefine>>(json);
-        
-        json = File.ReadAllText(this.DataPath + "ShopItemDefine.txt");
-        this.ShopItems = JsonConvert.DeserializeObject<Dictionary<int, Dictionary<int, ShopItemDefine>>>(json);
-        
-        json = File.ReadAllText(this.DataPath + "EquipDefine.txt");
-        this.Equips = JsonConvert.DeserializeObject<Dictionary<int, EquipDefine>>(json);
-        
-        json = File.ReadAllText(this.DataPath + "QuestDefine.txt");
-        this.Quests = JsonConvert.DeserializeObject<Dictionary<int, QuestDefine>>(json);
-        
-        json = File.ReadAllText(this.DataPath + "RideDefine.txt");
-        this.Rides = JsonConvert.DeserializeObject<Dictionary<int, RideDefine>>(json);
-
-        yield return null;
+        Action[] tasks = this.LoadTasks();
+        int count = tasks.Length;
+        for(int i = 0; i < count; i++)
+        {
+            tasks[i]();
+            if(onProgress != null)
+            {
+                onProgress((i + 1) / (float)count);
+            }
+            yield return null;
+        }
     }
 
 #if UNITY_EDITOR

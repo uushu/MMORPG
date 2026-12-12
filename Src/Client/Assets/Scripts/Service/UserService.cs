@@ -58,7 +58,7 @@ namespace Service
         public void ConnectToServer()
         {
             Debug.Log("ConnectToServer() Start");
-            NetClient.Instance.Init("127.0.0.1",8100);
+            NetClient.Instance.Init("127.0.0.1",18100);
             NetClient.Instance.Connect();
         }
 

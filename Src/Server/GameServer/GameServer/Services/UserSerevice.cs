@@ -110,9 +110,9 @@ namespace GameServer.Services
                 TID = (int)request.Class,
                 Level = 1,
                 MapID = 1,
-                MapPosX = 5000,
-                MapPosY = 4000,
-                MapPosZ = 820,
+                MapPosX = -115000,
+                MapPosY = -76500,
+                MapPosZ = 2660,
                 Money = 100000,
                 Equips = new byte[28],
             };

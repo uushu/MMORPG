@@ -14,6 +14,7 @@ public class UIRegister : MonoBehaviour {
 	public Button registerBtn;
 	
 	public GameObject loginPanel;
+	[SerializeField] private LoadingManager loadingManager;
 	void Start()
 	{
 		UserService.Instance.OnRegister = OnRegister;
@@ -64,7 +65,7 @@ public class UIRegister : MonoBehaviour {
 	{
 		if (result == Result.Success)
 		{
-            MessageBox.Show("注册成功,请登录", "提示", MessageBoxType.Information).OnYes = this.CloseRegister;
+            MessageBox.Show("注册成功,请登录", "提示").OnYes = this.CloseRegister;
 			
 		}
 		else
