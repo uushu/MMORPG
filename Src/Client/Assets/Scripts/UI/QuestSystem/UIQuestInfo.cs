@@ -5,15 +5,16 @@ using Common.Data;
 using Models;
 using SkillBridge.Message;
 using UnityEngine;
+using TMPro;
 using UnityEngine.UI;
 
 public class UIQuestInfo : MonoBehaviour {
 
-	public Text title;
-	public Text describe;
-	public Text[] targets;
-	public Text rewardMoney;
-	public Text rewardExp;
+	public TMP_Text title;
+	public TMP_Text describe;
+	public TMP_Text[] targets;
+	public TMP_Text rewardMoney;
+	public TMP_Text rewardExp;
 	public Button navBtn;
 	public Image[] rewardItems;
 
@@ -73,7 +74,7 @@ public class UIQuestInfo : MonoBehaviour {
 			{
 				
 				Image icon = rewardItems[i].transform.Find("Icon").GetComponent<Image>();
-				Text num = rewardItems[i].GetComponentInChildren<Text>(true);
+				TMP_Text num = rewardItems[i].GetComponentInChildren<TMP_Text>(true);
 				ItemDefine item;
 				if (DataManager.Instance.Items.TryGetValue(rewardItemIDs[i], out item))
 					icon.overrideSprite = Resloader.Load<Sprite>(item.Icon);

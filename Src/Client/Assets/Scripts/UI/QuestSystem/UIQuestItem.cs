@@ -2,12 +2,13 @@
 using System.Collections.Generic;
 using Models;
 using UnityEngine;
+using TMPro;
 using UnityEngine.UI;
 
 public class UIQuestItem : ListView.ListViewItem
 {
 
-	public Text title;
+	public TMP_Text title;
 	public Image background;
 	public Sprite normalBg;
 	public Sprite selectedBg;

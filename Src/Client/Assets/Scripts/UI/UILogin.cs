@@ -4,14 +4,15 @@ using Service;
 using SkillBridge.Message;
 using UI;
 using UnityEngine;
+using TMPro;
 using UnityEngine.UI;
 
 public class UILogin : MonoBehaviour
 {
 
-	public InputField userName;
-	public InputField password;
-	
+	public TMP_InputField userName;
+	public TMP_InputField password;
+
 	public Button registerButton;
 	public Button loginButton;
 
@@ -22,9 +23,9 @@ public class UILogin : MonoBehaviour
 
 	void OnEnable()
 	{
-		if(userName!=null)
+		if (userName != null)
 			userName.text = string.Empty;
-		if(password!=null)
+		if (password != null)
 			password.text = string.Empty;
 	}
 
@@ -32,30 +33,30 @@ public class UILogin : MonoBehaviour
 	{
 		if (string.IsNullOrEmpty(this.userName.text))
 		{
-			MessageBox.Show("请输入账号");
+			Tip.Show("请输入账号");
 			return;
 		}
 		if (string.IsNullOrEmpty(this.password.text))
 		{
-			MessageBox.Show("请输入密码");
+			Tip.Show("请输入密码");
 			return;
 		}
 		SoundManager.Instance.PlaySound(SoundDefine.SFX_UI_Click);
 		// Enter Game
-		UserService.Instance.SendLogin(this.userName.text,this.password.text);
+		UserService.Instance.SendLogin(this.userName.text, this.password.text);
 
-		
-		
+
+
 	}
 
-	void OnLogin(Result result , string message)
+	void OnLogin(Result result, string message)
 	{
 		if (result == Result.Success)
 		{
 			SceneManager.Instance.LoadScene("CharacterSelect");
 			SoundManager.Instance.PlayMusic(SoundDefine.Music_Select);
 		}
-		else 
-			MessageBox.Show(message,"错误",MessageBoxType.Error);
+		else
+			MessageBox.Show(message, "错误", MessageBoxType.Error);
 	}
 }

@@ -1,37 +1,33 @@
-﻿using UnityEngine;
-using UnityEngine.EventSystems;
+using UnityEngine;
 
 namespace UI
 {
-    public class UICharacterView:MonoBehaviour 
+    public class UICharacterView : MonoBehaviour
     {
-        public GameObject[] characters;
-        
-        private int currentCharacter = 0;
+        public Animator animator;
+        public RuntimeAnimatorController femaleIdle;
+        public RuntimeAnimatorController maleIdle;
+        public GameObject[] femaleOutfit;
+        public GameObject[] maleOutfit;
+        public GameObject[] femaleFaces;
+        public GameObject[] maleFaces;
+        public GameObject[] hairStyles;
 
-        public int CurrentCharacter
+        public void Show(bool male, int face, int hair)
         {
-            get
-            {
-                return currentCharacter;
-            }
-            set
-            {
-                currentCharacter = value;
-                this.UpdateCharacterView();
-            }
+            var idle = male ? maleIdle : femaleIdle;
+            if (animator.runtimeAnimatorController != idle) animator.runtimeAnimatorController = idle;
+            foreach (var part in femaleOutfit) part.SetActive(!male);
+            foreach (var part in maleOutfit) part.SetActive(male);
+            ShowPart(femaleFaces, male ? -1 : face);
+            ShowPart(maleFaces, male ? face : -1);
+            ShowPart(hairStyles, hair);
         }
 
-
-        private void UpdateCharacterView()
+        private static void ShowPart(GameObject[] parts, int index)
         {
-            for (int i = 0; i < 3; i++)
-            {
-                characters[i].SetActive(i == this.currentCharacter);
-            }
+            for (int i = 0; i < parts.Length; i++)
+                parts[i].SetActive(i == index);
         }
-        
     }
-    
-    
 }

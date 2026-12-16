@@ -6,6 +6,7 @@ using Manager;
 using Models;
 using UI;
 using UnityEngine;
+using TMPro;
 using UnityEngine.UI;
 
 public class UIShop : UIWindow
@@ -14,9 +15,14 @@ public class UIShop : UIWindow
     public TabView tabs;
 	
     
-    public Text pageText;
-    public Text money;
-    public Text title;
+    public TMP_Text pageText;
+    public TMP_Text money;
+    public TMP_Text title;
+    [SerializeField] private Image selectedIcon;
+    [SerializeField] private Image iconPlaceholder;
+    [SerializeField] private TMP_Text buyPrice;
+    [SerializeField] private TMP_Text selectedName;
+    [SerializeField] private TMP_Text selectedDescription;
 
     public Transform[] itemRoot;
     public GameObject shopItem;
@@ -64,6 +70,12 @@ public class UIShop : UIWindow
     private void OnShopItemSelected(ListView.ListViewItem item)
     {
         this.selectedItem = (UIShopItem) item;
+        selectedIcon.sprite = selectedItem != null ? selectedItem.icon.overrideSprite : null;
+        selectedIcon.enabled = selectedItem != null && selectedIcon.sprite != selectedItem.icon.sprite;
+        iconPlaceholder.enabled = !selectedIcon.enabled;
+        buyPrice.text = selectedItem != null ? selectedItem.price.text : "—";
+        selectedName.text = selectedItem != null ? selectedItem.name.text : "请选择商品";
+        selectedDescription.text = selectedItem != null ? selectedItem.Description : "选中商品后点击购买，或双击商品。";
     }
     //双击判断
     private void OnShopItemClicked(ListView.ListViewItem item)
@@ -105,7 +117,7 @@ public class UIShop : UIWindow
     public void SetShop(ShopDefine shop)
     {
         this.shop = shop;
-        this.title.text = shop.Name;
+        this.title.text = "商店";
         SetMoney(User.Instance.CurrentCharacter.Gold);
     }
 

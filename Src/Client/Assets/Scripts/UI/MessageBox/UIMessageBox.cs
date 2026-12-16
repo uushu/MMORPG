@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
 using UnityEngine.Events;
+using TMPro;
 using UnityEngine.UI;
 
 
@@ -7,15 +8,15 @@ namespace UI
 {
     public class UIMessageBox :MonoBehaviour
     {
-        public Text title;
-        public Text message;
+        public TMP_Text title;
+        public TMP_Text message;
         public Image[] icons;
         public Button btnYes;
         public Button btnNo;
         public Button btnClose;
 
-        public Text btnYesTitle;
-        public Text btnNoTitle;
+        public TMP_Text btnYesTitle;
+        public TMP_Text btnNoTitle;
 
         public UnityAction OnYes;
         public UnityAction OnNo;

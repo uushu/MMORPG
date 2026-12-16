@@ -10,7 +10,7 @@ EditorBuildSettings:
     guid: 40060f5710245fd438a709f3efc6c7f5
   - enabled: 1
     path: Assets/Levels/CharacterSelect.unity
-    guid: eb5ca0c8edcbf5a47bf8ca042a539241
+    guid: 218bf33e9ff5de545a9e905c799734fc
   - enabled: 1
     path: Assets/Levels/MainCity.unity
     guid: bf077f5105649124dac56bbc0a960219

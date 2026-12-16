@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using Manager;
 using Models;
 using UnityEngine;
+using TMPro;
 using UnityEngine.UI;
 
 public class UIBag : UIWindow
@@ -11,8 +12,8 @@ public class UIBag : UIWindow
     public TabView tabs;
 
 
-    public Text pageText;
-    public Text money;
+    public TMP_Text pageText;
+    public TMP_Text money;
 
     public Transform[] pages;
     public GameObject bagItem;

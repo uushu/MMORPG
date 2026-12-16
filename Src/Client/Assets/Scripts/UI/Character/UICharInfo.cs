@@ -1,32 +1,24 @@
-﻿using System.Collections;
-using System.Collections.Generic;
 using SkillBridge.Message;
-using UnityEngine;
+using TMPro;
 using UnityEngine.UI;
 
 public class UICharInfo : ListView.ListViewItem
 {
-	public NCharacterInfo info;
-	
-	public Text charName;
-	public Text charClass;
-	public Image hightLight;
-	public int characterIdx;
+    public TMP_Text charName;
+    public TMP_Text level;
+    public Image hightLight;
+    public int characterIdx;
 
-	public override void OnSelected(bool selected)
-	{
-		this.hightLight.gameObject.SetActive(selected);
-	}
+    public void Bind(NCharacterInfo info, int index)
+    {
+        characterIdx = index;
+        charName.text = info.Name;
+        level.text = info.Level > 0 ? $"Lv.{info.Level}" : string.Empty;
+        OnSelected(false);
+    }
 
-
-	private void Start()
-	{
-		if (info != null)
-		{
-			this.charClass.text = this.info.Class.ToString();
-			this.charName.text = this.info.Name.ToString();
-		}
-	}
-
-
+    public override void OnSelected(bool selected)
+    {
+        hightLight.gameObject.SetActive(selected);
+    }
 }

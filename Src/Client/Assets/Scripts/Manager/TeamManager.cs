@@ -15,15 +15,15 @@ namespace Manager
         public void UpdateTeamInfo(NTeamInfo team)
         {
             TeamInfo = team;
-            ShowTeamUI(team != null);
+            // ShowTeamUI(team != null);
         }
 
-        private void ShowTeamUI(bool show)
-        {
-            if(UIMain.Instance != null)
-            {
-                UIMain.Instance.ShowTeamUI(show);
-            }
-        }
+        // private void ShowTeamUI(bool show)
+        // {
+        //     if(UIMain.Instance != null)
+        //     {
+        //         UIMain.Instance.ShowTeamUI(show);
+        //     }
+        // }
     }
 }

@@ -18,19 +18,22 @@ public class UIChat : MonoBehaviour {
 
 	private void Start()
 	{
-		this.chatTab.OnTabSelect += OnDisplayChannelSelect;
+		if (this.chatTab != null)
+			this.chatTab.OnTabSelect += OnDisplayChannelSelect;
 		ChatManager.Instance.OnChat += RefreshUI;
 	}
 
 	private void OnDestroy()
 	{
-		this.chatTab.OnTabSelect -= OnDisplayChannelSelect;
+		if (this.chatTab != null)
+			this.chatTab.OnTabSelect -= OnDisplayChannelSelect;
 		ChatManager.Instance.OnChat -= RefreshUI;
 	}
 
 	private void Update()
 	{
-		InputManager.Instance.IsInputMode = chatInput.isFocused;
+		if (this.chatInput != null && InputManager.Instance != null)
+			InputManager.Instance.IsInputMode = this.chatInput.isFocused;
 	}
 
 	
@@ -43,8 +46,12 @@ public class UIChat : MonoBehaviour {
 	
 	private void RefreshUI()
 	{
-		this.chatArea.text = ChatManager.Instance.GetCurrentMessage();
-		this.chatChannel.value = (int)ChatManager.Instance.sendChannel - 1;
+		if (this.chatArea != null)
+			this.chatArea.text = ChatManager.Instance.GetCurrentMessage();
+		if (this.chatChannel != null)
+			this.chatChannel.value = (int)ChatManager.Instance.sendChannel - 1;
+		if (this.chatTarget == null)
+			return;
 		if(ChatManager.Instance.SendChannel == ChatChannel.Private)
 		{
 			this.chatTarget.gameObject.SetActive(true);
@@ -78,12 +85,15 @@ public class UIChat : MonoBehaviour {
 	
 	public void OnClickSend()
 	{
-		OnEndInput(this.chatInput.text);
+		if (this.chatInput != null)
+			OnEndInput(this.chatInput.text);
 	}
 
 	public void OnEndInput(string text)
 	{
-		if (!string.IsNullOrEmpty(text.Trim()))
+		if (this.chatInput == null)
+			return;
+		if (!string.IsNullOrWhiteSpace(text))
 			this.SendChat(text);
 		this.chatInput.text = "";
 	}
@@ -99,7 +109,8 @@ public class UIChat : MonoBehaviour {
 			return;
 		if(!ChatManager.Instance.SetSendChannel((ChatManager.Channel)(index + 1)))
 		{
-			this.chatChannel.value = (int)ChatManager.Instance.sendChannel - 1;
+			if (this.chatChannel != null)
+				this.chatChannel.value = (int)ChatManager.Instance.sendChannel - 1;
 		}
 		else
 			RefreshUI();

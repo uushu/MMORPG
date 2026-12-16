@@ -5,13 +5,14 @@ using Manager;
 using Models;
 using SkillBridge.Message;
 using UnityEngine;
+using TMPro;
 using UnityEngine.UI;
 
 public class UIEquip : UIWindow
 {
 
-	public Text title;
-	public Text money;
+	public TMP_Text title;
+	public TMP_Text money;
 	public GameObject itemPrefab;
 	public GameObject itemEquipedPrefab;
 	public Transform ItemListRoot;

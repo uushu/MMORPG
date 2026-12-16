@@ -8,15 +8,16 @@ using SkillBridge.Message;
 using UI;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using TMPro;
 using UnityEngine.UI;
 
 public class UIEquipItem :ListView.ListViewItem{
 
 	public Image icon;
-	public Text title;
-	public Text level;
-	public Text limitClass;
-	public Text limitCategory;
+	public TMP_Text title;
+	public TMP_Text level;
+	public TMP_Text limitClass;
+	public TMP_Text limitCategory;
 	public Image backGround;
 	public Sprite normalBg;
 	public Sprite selectedBg;

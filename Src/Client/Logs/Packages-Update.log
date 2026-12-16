@@ -24,3 +24,19 @@ The following packages were updated:
   com.unity.textmeshpro from version 1.2.4 to 3.0.7
 The following packages were removed:
   com.unity.package-manager-ui@1.9.11
+
+=== Sun Dec 13 02:57:54 2026
+
+Packages were changed.
+Update Mode: updateDependencies
+
+The following packages were updated:
+  com.unity.shadergraph from version 12.1.15 to 14.0.12
+
+=== Sun Dec 13 02:57:55 2026
+
+Packages were changed.
+Update Mode: mergeDefaultDependencies
+
+The following packages were added:
+  com.unity.shadergraph@14.0.12

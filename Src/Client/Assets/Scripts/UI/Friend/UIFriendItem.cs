@@ -2,15 +2,16 @@
 using System.Collections.Generic;
 using SkillBridge.Message;
 using UnityEngine;
+using TMPro;
 using UnityEngine.UI;
 
 public class UIFriendItem : ListView.ListViewItem
 {
 
-	public Text name;
-	public Text level;
-	public Text Class;
-	public Text status;
+	public TMP_Text name;
+	public TMP_Text level;
+	public TMP_Text Class;
+	public TMP_Text status;
 
 	public Image bg;
 	public Sprite normalBg;

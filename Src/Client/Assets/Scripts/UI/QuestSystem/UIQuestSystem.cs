@@ -4,12 +4,13 @@ using Common.Data;
 using Manager;
 using Models;
 using UnityEngine;
+using TMPro;
 using UnityEngine.UI;
 
 public class UIQuestSystem : UIWindow
 {
 
-	public Text title;
+	public TMP_Text title;
 	public GameObject itemPrefab;
 	public ListView listMain;
 	public ListView listBranch;

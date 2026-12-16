@@ -3,20 +3,21 @@ using System.Collections.Generic;
 using UI;
 using UnityEngine;
 using UnityEngine.Events;
+using TMPro;
 using UnityEngine.UI;
 
 public class UIInputBox : MonoBehaviour {
 
-	public Text title;
-	public Text message;
-	public Text tips;
-	public InputField input;
+	public TMP_Text title;
+	public TMP_Text message;
+	public TMP_Text tips;
+	public TMP_InputField input;
 	public Button btnYes;
 	public Button btnNo;
 	
 
-	public Text btnYesTitle;
-	public Text btnNoTitle;
+	public TMP_Text btnYesTitle;
+	public TMP_Text btnNoTitle;
 
 	public delegate bool SubmitHandler(string inputText, out string tips);
 

@@ -4,14 +4,15 @@ using Models;
 using Service;
 using UI;
 using UnityEngine;
+using TMPro;
 using UnityEngine.UI;
 
 public class UIMain : MonoSingleton<UIMain>
 {
-	public Text name;
-	public Text level;
+	public TMP_Text name;
+	public TMP_Text level;
 
-	public UITeam TeamWindow;
+	// public UITeam TeamWindow;
 
 	protected override void OnStart()
 	{
@@ -79,8 +80,8 @@ public class UIMain : MonoSingleton<UIMain>
 	}
 
 	
-	public void ShowTeamUI(bool show)
-	{
-		TeamWindow.ShowTeam(show);
-	}
+	// public void ShowTeamUI(bool show)
+	// {
+	// 	TeamWindow.ShowTeam(show);
+	// }
 }
